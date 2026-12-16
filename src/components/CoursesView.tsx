@@ -32,55 +32,55 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
   if (selectedCourse) {
     return (
-      <div className="min-h-screen bg-black text-white py-16">
+      <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <button
             onClick={() => setSelectedCourseSlug(null)}
-            className="inline-flex items-center gap-2 text-xs font-medium text-neutral-300 hover:text-white bg-neutral-900 px-4 py-2 rounded-full border border-white/10"
+            className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to All Programs
           </button>
 
           {/* Hero Banner */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-neutral-900/80 backdrop-blur-3xl border border-white/15 rounded-3xl p-8 lg:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-white border border-blue-100 rounded-3xl p-8 lg:p-12 shadow-sm">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="bg-white/10 text-white text-[10px] font-medium px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="bg-blue-100 text-blue-900 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
                   {selectedCourse.category}
                 </span>
-                <span className="bg-white/10 text-neutral-300 text-[10px] font-medium px-3 py-1 rounded-full">
+                <span className="bg-slate-100 text-slate-700 text-[10px] font-semibold px-3 py-1 rounded-full">
                   {selectedCourse.format}
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
                 {selectedCourse.title}
               </h1>
 
-              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {selectedCourse.tagline}
               </p>
 
-              <div className="grid grid-cols-3 gap-6 pt-4 border-t border-white/10 text-xs">
+              <div className="grid grid-cols-3 gap-6 pt-4 border-t border-slate-200 text-xs">
                 <div>
-                  <span className="text-neutral-500 block">Duration</span>
-                  <span className="font-semibold text-white">{selectedCourse.duration}</span>
+                  <span className="text-slate-400 block">Duration</span>
+                  <span className="font-semibold text-slate-900">{selectedCourse.duration}</span>
                 </div>
                 <div>
-                  <span className="text-neutral-500 block">Level</span>
-                  <span className="font-semibold text-white">{selectedCourse.level}</span>
+                  <span className="text-slate-400 block">Level</span>
+                  <span className="font-semibold text-slate-900">{selectedCourse.level}</span>
                 </div>
                 <div>
-                  <span className="text-neutral-500 block">Location</span>
-                  <span className="font-semibold text-white">Kazo, Wakiso / Online</span>
+                  <span className="text-slate-400 block">Location</span>
+                  <span className="font-semibold text-slate-900">Kazo, Wakiso / Online</span>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-5 relative">
-              <div className="w-full h-64 lg:h-full rounded-2xl overflow-hidden border border-white/15">
+              <div className="w-full h-64 lg:h-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
                 <img src={selectedCourse.image} alt={selectedCourse.title} className="w-full h-full object-cover" />
               </div>
             </div>
@@ -90,20 +90,20 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
             <div className="lg:col-span-8 space-y-10">
-              <div className="bg-neutral-900/60 backdrop-blur-2xl border border-white/10 p-8 rounded-3xl space-y-4">
-                <h3 className="text-xl font-semibold text-white">About This Program</h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
+              <div className="bg-white border border-blue-100 p-8 rounded-3xl shadow-sm space-y-4">
+                <h3 className="text-xl font-bold text-slate-900">About This Program</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {selectedCourse.fullDescription}
                 </p>
               </div>
 
-              <div className="bg-neutral-900/60 backdrop-blur-2xl border border-white/10 p-8 rounded-3xl space-y-6">
-                <h3 className="text-xl font-semibold text-white">What You Will Master</h3>
+              <div className="bg-white border border-blue-100 p-8 rounded-3xl shadow-sm space-y-6">
+                <h3 className="text-xl font-bold text-slate-900">What You Will Master</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {selectedCourse.learningOutcomes.map((outcome, idx) => (
-                    <div key={idx} className="flex items-start gap-3 bg-black/40 p-4 rounded-2xl border border-white/10">
-                      <CheckCircle2 className="w-4 h-4 text-neutral-300 shrink-0 mt-0.5" />
-                      <span className="text-xs text-neutral-300 font-medium">{outcome}</span>
+                    <div key={idx} className="flex items-start gap-3 bg-[#F8FBFF] p-4 rounded-2xl border border-blue-100">
+                      <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                      <span className="text-xs text-slate-700 font-medium">{outcome}</span>
                     </div>
                   ))}
                 </div>
@@ -112,25 +112,25 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
             {/* Packages */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="sticky top-24 bg-neutral-900/80 backdrop-blur-3xl rounded-3xl border border-white/15 p-6 space-y-6">
-                <div className="border-b border-white/10 pb-4">
-                  <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-widest block">2027 Admissions</span>
-                  <h3 className="text-xl font-semibold text-white mt-1">Select Package Tier</h3>
-                  <p className="text-[11px] text-neutral-500 mt-1">Tuition fees are negotiated during registration.</p>
+              <div className="sticky top-24 bg-white rounded-3xl border border-blue-100 p-6 shadow-sm space-y-6">
+                <div className="border-b border-slate-200 pb-4">
+                  <span className="text-[10px] font-semibold text-blue-700 uppercase tracking-widest block">January 2027 Admissions</span>
+                  <h3 className="text-xl font-bold text-slate-900 mt-1">Select Package Tier</h3>
+                  <p className="text-[11px] text-slate-500 mt-1">Tuition fees are negotiated during registration.</p>
                 </div>
 
                 <div className="space-y-4">
                   {selectedCourse.packages.map((pkg: CoursePackage) => (
                     <div
                       key={pkg.id}
-                      className="border border-white/15 rounded-2xl p-5 bg-black/40 space-y-4 hover:border-white/40 transition-all"
+                      className="border border-slate-200 rounded-2xl p-5 bg-[#F8FBFF] space-y-4 hover:border-blue-300 transition-all"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-white text-base">{pkg.name}</span>
-                        <span className="text-neutral-400 text-xs">Flexible / Negotiable</span>
+                        <span className="font-bold text-slate-900 text-base">{pkg.name}</span>
+                        <span className="text-blue-700 font-semibold text-xs">Negotiable in Registration</span>
                       </div>
 
-                      <p className="text-xs text-neutral-400">{pkg.description}</p>
+                      <p className="text-xs text-slate-600">{pkg.description}</p>
 
                       <button
                         onClick={() => {
@@ -138,7 +138,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           setCurrentView('enroll');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="w-full bg-white hover:bg-neutral-200 text-black font-semibold py-3 rounded-xl text-xs transition-all shadow-sm"
+                        className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-3 rounded-xl text-xs transition-all shadow-sm"
                       >
                         Enroll in {pkg.name}
                       </button>
@@ -156,32 +156,32 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-black text-white py-20">
+    <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-medium uppercase tracking-widest text-neutral-400 bg-white/10 px-4 py-1 rounded-full border border-white/10">
+          <span className="text-xs font-semibold uppercase tracking-widest text-blue-800 bg-blue-100 px-4 py-1 rounded-full border border-blue-200">
             Programs
           </span>
-          <h1 className="text-4xl font-semibold tracking-tight text-white">
-            Practical Digital Training for 2027
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+            Practical Digital Training for January 2027
           </h1>
-          <p className="text-neutral-400 text-sm">
+          <p className="text-slate-600 text-sm">
             Choose your discipline. Tuition fees are negotiated during registration.
           </p>
         </div>
 
         {/* Filters */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-neutral-900/60 backdrop-blur-2xl p-4 rounded-2xl border border-white/10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-blue-100 shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-medium transition-all ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                   selectedCategory === cat
-                    ? 'bg-white text-black font-semibold'
-                    : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
+                    ? 'bg-[#0A1F44] text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 {cat}
@@ -190,13 +190,13 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="absolute left-3.5 top-3 w-4 h-4 text-neutral-500" />
+            <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
             <input
               type="text"
               placeholder="Search programs..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-black/60 border border-white/15 rounded-xl text-xs text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-white"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </div>
         </div>
@@ -207,26 +207,26 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <div
               key={course.id}
               onClick={() => setSelectedCourseSlug(course.slug)}
-              className="bg-neutral-900/60 backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/10 hover:border-white/30 transition-all cursor-pointer flex flex-col justify-between group"
+              className="bg-white rounded-3xl overflow-hidden border border-blue-100 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group shadow-sm"
             >
-              <div className="h-52 overflow-hidden bg-neutral-900">
+              <div className="h-52 overflow-hidden bg-slate-100">
                 <img src={course.image} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="p-8 space-y-4 flex-1 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-neutral-400 bg-white/10 px-2.5 py-1 rounded-full">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">
                     {course.category}
                   </span>
-                  <h3 className="text-xl font-semibold text-white group-hover:text-neutral-200 transition-colors">
+                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
                     {course.title}
                   </h3>
-                  <p className="text-xs text-neutral-400 line-clamp-2">
+                  <p className="text-xs text-slate-600 line-clamp-2">
                     {course.tagline}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-neutral-400">{course.duration}</span>
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span className="text-slate-500">{course.duration}</span>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -234,7 +234,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       setCurrentView('enroll');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="bg-white hover:bg-neutral-200 text-black font-semibold px-4 py-2 rounded-xl transition-all"
+                    className="bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm"
                   >
                     Enroll
                   </button>

@@ -47,21 +47,21 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
         courseId: currentCourse.id,
         courseTitle: currentCourse.title,
         packageName: currentPackage.name,
-        priceUGX: currentPackage.priceUGX,
+        priceUGX: 0, // negotiated
         fullName,
         phone,
         email,
-        location: 'Kampala, Uganda',
+        location: 'Kazo, Wakiso, Uganda',
         educationLevel: 'Standard',
         experienceLevel: experienceNotes ? 'Some Experience' : 'Complete Beginner',
-        cohort: 'Cohort 1 - February 2027',
-        paymentOption: '50% Deposit',
+        cohort: 'Cohort 1 - January 2027',
+        paymentOption: 'Negotiated Tuition',
         notes: experienceNotes
       });
 
       const formData = new FormData();
       formData.append('access_key', 'aec7ef37-e6b3-47dd-a701-7d798d727686');
-      formData.append('subject', `Handlers Academy 2027 Registration: ${currentCourse.title}`);
+      formData.append('subject', `Handlers Academy January 2027 Registration: ${currentCourse.title}`);
       formData.append('name', fullName);
       formData.append('email', email);
       formData.append('phone', phone);
@@ -81,32 +81,32 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
 
   if (successEnrollment) {
     return (
-      <div className="min-h-[85vh] flex items-center justify-center py-16 px-4 bg-black text-white">
-        <div className="max-w-md w-full bg-neutral-900/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl text-center space-y-6">
-          <div className="w-16 h-16 bg-white/10 text-white rounded-full flex items-center justify-center mx-auto border border-white/20">
-            <CheckCircle2 className="w-8 h-8 stroke-[1.5]" />
+      <div className="min-h-[85vh] flex items-center justify-center py-16 px-4 bg-[#F0F6FC] text-slate-900">
+        <div className="max-w-md w-full bg-white border border-blue-100 rounded-3xl p-8 sm:p-10 shadow-xl text-center space-y-6">
+          <div className="w-16 h-16 bg-blue-100 text-blue-900 rounded-full flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-8 h-8 stroke-[2]" />
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-2xl font-semibold text-white">Registration Received</h2>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              Thank you, <span className="font-semibold text-white">{successEnrollment.fullName}</span>. Your registration for <span className="font-semibold text-white">{successEnrollment.courseTitle}</span> has been securely recorded.
+            <h2 className="text-2xl font-bold text-slate-900">Registration Received</h2>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Thank you, <span className="font-semibold text-slate-900">{successEnrollment.fullName}</span>. Your registration for <span className="font-semibold text-slate-900">{successEnrollment.courseTitle}</span> has been securely recorded.
             </p>
           </div>
 
-          <div className="bg-black/60 border border-white/10 rounded-2xl p-5 text-left space-y-2 text-xs">
-            <div className="flex justify-between text-neutral-400">
+          <div className="bg-[#F8FBFF] border border-blue-100 rounded-2xl p-5 text-left space-y-2 text-xs">
+            <div className="flex justify-between text-slate-500">
               <span>Reference Number:</span>
-              <span className="font-mono font-bold text-white">{successEnrollment.referenceNo}</span>
+              <span className="font-mono font-bold text-slate-900">{successEnrollment.referenceNo}</span>
             </div>
-            <div className="flex justify-between text-neutral-400">
+            <div className="flex justify-between text-slate-500">
               <span>Package & Mode:</span>
-              <span className="font-semibold text-white">{successEnrollment.packageName} • {studyMode}</span>
+              <span className="font-semibold text-slate-900">{successEnrollment.packageName} • {studyMode}</span>
             </div>
           </div>
 
-          <p className="text-xs text-neutral-500">
-            We’ll contact you within 24–48 hours to confirm your place for the 2027 intake.
+          <p className="text-xs text-slate-500">
+            We’ll contact you within 24–48 hours to confirm your place and discuss tuition negotiation for the January 2027 intake.
           </p>
 
           <div className="pt-2 flex flex-col gap-3">
@@ -115,13 +115,13 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 setCurrentView('dashboard');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-full bg-white hover:bg-neutral-200 text-black font-semibold py-3 rounded-xl text-xs transition-colors"
+              className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-3 rounded-xl text-xs transition-colors"
             >
               Go to Student Portal
             </button>
             <button
               onClick={() => setSuccessEnrollment(null)}
-              className="w-full bg-neutral-800 hover:bg-neutral-700 text-white font-semibold py-2.5 rounded-xl text-xs transition-colors"
+              className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-xs transition-colors"
             >
               Submit Another Registration
             </button>
@@ -132,27 +132,27 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
   }
 
   return (
-    <div className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 bg-black text-white">
+    <div className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 bg-[#F0F6FC] text-slate-900">
       <div className="max-w-xl mx-auto space-y-10">
         
         {/* Header */}
         <div className="text-center space-y-3">
-          <span className="inline-block text-[11px] font-medium uppercase tracking-widest text-neutral-400 bg-white/10 px-4 py-1 rounded-full border border-white/10">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-800 bg-blue-100 px-4 py-1 rounded-full border border-blue-200">
             create · practice · grow
           </span>
-          <h1 className="text-4xl font-semibold tracking-tight text-white">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
             Enroll at Handlers Academy
           </h1>
-          <p className="text-neutral-400 text-sm max-w-md mx-auto leading-relaxed">
-            Admissions for the 2027 academic intake are officially open in Kampala.
+          <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
+            Admissions for the January 2027 academic intake in Kazo, Wakiso are open. Tuition fees are negotiated during registration.
           </p>
         </div>
 
         {/* Glass Form Card */}
-        <div className="bg-neutral-900/70 backdrop-blur-3xl border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6">
+        <div className="bg-white border border-blue-100 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6">
           
           {errorMsg && (
-            <div className="bg-neutral-800 border border-neutral-700 text-neutral-200 p-3.5 rounded-xl text-xs font-medium">
+            <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-xl text-xs font-medium">
               {errorMsg}
             </div>
           )}
@@ -161,7 +161,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
             
             {/* Full Name */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Full Name *
               </label>
               <input
@@ -170,13 +170,13 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="e.g. David Mukasa"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 bg-black/60 border border-white/15 rounded-xl text-sm text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
               />
             </div>
 
             {/* Phone / WhatsApp */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Phone / WhatsApp Number *
               </label>
               <input
@@ -185,13 +185,13 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="e.g. +256 743 160506"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 bg-black/60 border border-white/15 rounded-xl text-sm text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
               />
             </div>
 
             {/* Email Address */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Email Address *
               </label>
               <input
@@ -200,22 +200,22 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="e.g. david.m@gmail.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-black/60 border border-white/15 rounded-xl text-sm text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-white transition-all"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
               />
             </div>
 
             {/* Preferred Course */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Preferred Course *
               </label>
               <select
                 value={courseId}
                 onChange={(e) => setCourseId(e.target.value)}
-                className="w-full px-4 py-3 bg-black/60 border border-white/15 rounded-xl text-sm text-white focus:outline-none focus:ring-1 focus:ring-white transition-all font-medium"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all font-semibold"
               >
                 {courses.map((c: Course) => (
-                  <option key={c.id} value={c.id} className="bg-neutral-900 text-white">
+                  <option key={c.id} value={c.id} className="bg-white text-slate-900">
                     {c.title} ({c.duration})
                   </option>
                 ))}
@@ -224,7 +224,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
 
             {/* Preferred Package */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Preferred Package Tier *
               </label>
               <div className="grid grid-cols-3 gap-3">
@@ -233,10 +233,10 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                     key={pkg}
                     type="button"
                     onClick={() => setPackageName(pkg)}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-medium transition-all border ${
+                    className={`py-2.5 px-3 rounded-xl text-xs font-semibold transition-all border ${
                       packageName === pkg
-                        ? 'bg-white text-black border-white shadow-sm'
-                        : 'bg-black/60 text-neutral-300 border-white/15 hover:bg-neutral-800'
+                        ? 'bg-[#0A1F44] text-white border-[#0A1F44] shadow-sm'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     {pkg}
@@ -247,19 +247,19 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
 
             {/* Preferred Study Mode */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Preferred Study Mode *
               </label>
               <div className="grid grid-cols-3 gap-3">
-                {(['Online', 'In-person (Kampala)', 'Hybrid'] as CourseFormat[]).map((mode) => (
+                {(['Online', 'In-person (Kazo, Wakiso)', 'Hybrid'] as CourseFormat[]).map((mode) => (
                   <button
                     key={mode}
                     type="button"
                     onClick={() => setStudyMode(mode)}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-medium transition-all border ${
+                    className={`py-2.5 px-3 rounded-xl text-xs font-semibold transition-all border ${
                       studyMode === mode
-                        ? 'bg-white text-black border-white shadow-sm'
-                        : 'bg-black/60 text-neutral-300 border-white/15 hover:bg-neutral-800'
+                        ? 'bg-[#0A1F44] text-white border-[#0A1F44] shadow-sm'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     {mode}
@@ -270,15 +270,15 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
 
             {/* Previous Experience or Notes */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider">
-                Previous Experience or Notes (Optional)
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                Experience, Goals or Tuition Negotiation Notes (Optional)
               </label>
               <textarea
                 rows={3}
-                placeholder="Tell us briefly about your background or any specific learning goals..."
+                placeholder="Mention your background or any questions about tuition negotiation..."
                 value={experienceNotes}
                 onChange={(e) => setExperienceNotes(e.target.value)}
-                className="w-full px-4 py-3 bg-black/60 border border-white/15 rounded-xl text-sm text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-white transition-all resize-none"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all resize-none"
               ></textarea>
             </div>
 
@@ -290,10 +290,10 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 required
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-1 w-4 h-4 rounded border-neutral-700 bg-black text-white focus:ring-0"
+                className="mt-1 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
               />
-              <label htmlFor="consent" className="text-xs text-neutral-400 leading-relaxed cursor-pointer">
-                I agree to be contacted by Handlers Academy regarding my registration and admission updates for 2027.
+              <label htmlFor="consent" className="text-xs text-slate-600 leading-relaxed cursor-pointer">
+                I agree to be contacted by Handlers Academy regarding my registration and admission updates for January 2027.
               </label>
             </div>
 
@@ -302,7 +302,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-white hover:bg-neutral-200 text-black font-semibold py-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-lg"
+                className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md"
               >
                 {loading ? 'Submitting Registration...' : 'Submit Registration'}
                 <ArrowRight className="w-4 h-4" />
@@ -311,17 +311,17 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
 
           </form>
 
-          <div className="text-center pt-2 border-t border-white/10">
-            <p className="text-xs text-neutral-500">
-              We’ll contact you within 24–48 hours to confirm your place.
+          <div className="text-center pt-2 border-t border-slate-200">
+            <p className="text-xs text-slate-500">
+              We’ll contact you within 24–48 hours to confirm your place and discuss tuition.
             </p>
           </div>
 
         </div>
 
         {/* Contact info footer */}
-        <div className="text-center space-y-1 text-xs text-neutral-500">
-          <p>Handlers Academy • Kampala, Uganda</p>
+        <div className="text-center space-y-1 text-xs text-slate-500">
+          <p>Handlers Academy • Kazo, Wakiso, Uganda</p>
           <p>Phone: +256 743 160506 | Email: handlers927@gmail.com</p>
         </div>
 

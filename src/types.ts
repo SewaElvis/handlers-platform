@@ -56,7 +56,7 @@ export interface Enrollment {
   educationLevel: string;
   experienceLevel: ExperienceLevel;
   cohort: string;
-  paymentOption: 'Full Payment' | '50% Deposit' | 'Installment Plan';
+  paymentOption: 'Negotiated Tuition' | 'Full Payment' | '50% Deposit' | 'Installment Plan';
   status: EnrollmentStatus;
   createdAt: string;
   notes?: string;

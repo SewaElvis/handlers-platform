@@ -10,7 +10,6 @@ import { HomeView } from './components/HomeView';
 import { CoursesView } from './components/CoursesView';
 import { EnrollmentView } from './components/EnrollmentView';
 import { AboutView } from './components/AboutView';
-import { SuccessStoriesView } from './components/SuccessStoriesView';
 import { ContactView } from './components/ContactView';
 import { StudentDashboard } from './components/StudentDashboard';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -27,7 +26,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-black font-sans text-white">
+    <div className="min-h-screen flex flex-col bg-[#F0F6FC] font-sans text-slate-900 selection:bg-blue-600 selection:text-white">
       
       {/* White Navigation Bar */}
       <Navbar
@@ -65,12 +64,6 @@ export default function App() {
 
         {currentView === 'about' && (
           <AboutView />
-        )}
-
-        {currentView === 'success-stories' && (
-          <SuccessStoriesView
-            setCurrentView={setCurrentView}
-          />
         )}
 
         {currentView === 'contact' && (
