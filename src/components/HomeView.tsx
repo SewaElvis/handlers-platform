@@ -19,10 +19,19 @@ export const HomeView: React.FC<HomeViewProps> = ({ setCurrentView, setSelectedC
   return (
     <div className="min-h-screen bg-[#F0F6FC] text-slate-900 selection:bg-blue-600 selection:text-white">
       
-      {/* Hero Section */}
+      {/* Hero Section with Developer Laptop Background */}
       <section className="relative min-h-[85vh] flex items-center justify-center text-center px-4 overflow-hidden py-24">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80"
+            alt="Developer laptop workspace"
+            className="w-full h-full object-cover opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F0F6FC]/60 via-[#F0F6FC]/90 to-[#F0F6FC]"></div>
+        </div>
+
         <div className="relative z-10 max-w-4xl mx-auto space-y-8">
-          <div className="inline-flex items-center gap-2 bg-blue-100/80 border border-blue-200 px-4 py-1.5 rounded-full text-xs font-semibold text-blue-900">
+          <div className="inline-flex items-center gap-2 bg-blue-100/90 border border-blue-200 px-4 py-1.5 rounded-full text-xs font-semibold text-blue-900 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-blue-700" />
             January 2027 Intake Open • Kazo, Wakiso, Uganda
           </div>

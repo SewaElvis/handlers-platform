@@ -48,16 +48,28 @@ export const ContactView: React.FC = () => {
     <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-blue-800 bg-blue-100 px-4 py-1 rounded-full border border-blue-200">
-            Contact & Location
-          </span>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
-            Visit Our Kazo, Wakiso Campus
-          </h1>
-          <p className="text-slate-600 text-sm">
-            Get in touch with our admissions team or check our FAQs below.
-          </p>
+        {/* Social Media & Digital Marketing Background Banner */}
+        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-blue-100 p-8 sm:p-14 bg-neutral-900 text-white">
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1600&q=80"
+              alt="Social media and digital marketing concepts"
+              className="w-full h-full object-cover opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+          </div>
+
+          <div className="relative z-10 max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#F5C518] bg-black/40 px-3.5 py-1 rounded-full border border-white/20">
+              Contact & Location
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Visit Our Kazo, Wakiso Campus
+            </h1>
+            <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+              Get in touch with our admissions team, visit our campus in Kazo, or check our FAQs below.
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">

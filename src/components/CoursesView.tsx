@@ -159,16 +159,28 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
     <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-blue-800 bg-blue-100 px-4 py-1 rounded-full border border-blue-200">
-            Programs
-          </span>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
-            Practical Digital Training for January 2027
-          </h1>
-          <p className="text-slate-600 text-sm">
-            Choose your discipline. Tuition fees are negotiated during registration.
-          </p>
+        {/* Camera & Videography Equipment Header Banner */}
+        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-blue-100 p-8 sm:p-12 bg-neutral-900 text-white">
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=80"
+              alt="Professional camera equipment"
+              className="w-full h-full object-cover opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+          </div>
+
+          <div className="relative z-10 max-w-xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#F5C518] bg-black/40 px-3.5 py-1 rounded-full border border-white/20">
+              Programs & Equipment
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Practical Training for January 2027
+            </h1>
+            <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+              Equipping you with professional cameras, studio lighting, coding tools, and media workflows. Tuition fees are negotiated during registration.
+            </p>
+          </div>
         </div>
 
         {/* Filters */}

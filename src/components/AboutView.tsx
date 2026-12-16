@@ -6,28 +6,27 @@ export const AboutView: React.FC = () => {
     <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         
-        {/* Mission */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-800 bg-blue-100 px-4 py-1 rounded-full border border-blue-200">
-              About Handlers Academy
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-slate-900">
-              Create · Practice · Grow
-            </h1>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-light">
-              Handlers Academy was founded to bridge the digital skills gap across Uganda through uncompromisingly practical, project-based education. From cinematic production and software engineering to home adulthood digital training, Microsoft applications, and public speaking, our programs deliver real-world mastery.
-            </p>
+        {/* Mission with AI / Claude / GPT Concept Background Banner */}
+        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-blue-100 p-8 sm:p-14 bg-neutral-900 text-white">
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1600&q=80"
+              alt="AI and modern tech concepts"
+              className="w-full h-full object-cover opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl overflow-hidden border border-blue-100 bg-white shadow-xl">
-              <img
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
-                alt="Students collaborating"
-                className="w-full h-[350px] object-cover"
-              />
-            </div>
+          <div className="relative z-10 max-w-2xl space-y-4">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#F5C518] bg-black/40 px-3.5 py-1 rounded-full border border-white/20">
+              About Handlers Academy
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              Create · Practice · Grow
+            </h1>
+            <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+              Handlers Academy bridges the digital skills gap across Uganda through practical, project-based training. Empowering the next generation with advanced AI prompts, software engineering, and modern digital creation tools.
+            </p>
           </div>
         </div>
 

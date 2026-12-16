@@ -277,7 +277,7 @@ export const INITIAL_FACULTY: FacultyMember[] = [
     role: 'Founder & Digital Expert',
     bio: 'Leading digital media strategist and visionary founder of Handlers Academy with over 10 years experience.',
     expertise: ['Digital Strategy', 'Media Production', 'Leadership'],
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
+    avatar: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_1.32.20_AM_1508c9f7.jpeg'
   },
   {
     id: 'fac-2',
@@ -293,6 +293,6 @@ export const INITIAL_FACULTY: FacultyMember[] = [
     role: 'Tech Expert & Software Architect',
     bio: 'Expert software engineer specializing in scalable full-stack web systems and cloud architecture.',
     expertise: ['Software Engineering', 'Cloud Computing', 'Microsoft Apps'],
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80'
+    avatar: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_1.32.18_AM_9b80d87b.jpeg'
   }
 ];
