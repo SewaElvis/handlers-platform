@@ -12,7 +12,7 @@ export const INITIAL_COURSES: Course[] = [
     format: 'Hybrid',
     level: 'All Levels',
     duration: '12 Weeks',
-    image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/handlers-academy/SONY FX30 📷.jpg',
     instructor: {
       name: 'Malik Abel',
       title: 'Founder & Digital Expert',
@@ -52,7 +52,7 @@ export const INITIAL_COURSES: Course[] = [
     format: 'In-Person',
     level: 'Beginner',
     duration: '8 Weeks',
-    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/handlers-academy/10 Benefits of Social Media Marketing for Business Growth (2).jpg',
     instructor: {
       name: 'Wamwena Boso',
       title: 'Co-Founder & Business Strategist',
@@ -92,7 +92,7 @@ export const INITIAL_COURSES: Course[] = [
     format: 'Hybrid',
     level: 'Beginner',
     duration: '16 Weeks',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/handlers-academy/download (4).jpg',
     instructor: {
       name: 'Sewankambo Elvis',
       title: 'Tech Expert & Senior Software Architect',
@@ -132,7 +132,7 @@ export const INITIAL_COURSES: Course[] = [
     format: 'In-Person (Home Visits) & Online',
     level: 'Beginner',
     duration: '6 Weeks (Flexible)',
-    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/handlers-academy/download (4).jpg',
     instructor: {
       name: 'Malik Abel',
       title: 'Founder & Digital Expert',
@@ -172,7 +172,7 @@ export const INITIAL_COURSES: Course[] = [
     format: 'Hybrid',
     level: 'Beginner',
     duration: '6 Weeks',
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/handlers-academy/poster design work.jpg',
     instructor: {
       name: 'Sewankambo Elvis',
       title: 'Tech Expert & Systems Architect',
@@ -212,7 +212,7 @@ export const INITIAL_COURSES: Course[] = [
     format: 'In-Person (Kazo, Wakiso)',
     level: 'All Levels',
     duration: '8 Weeks',
-    image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/handlers-academy/A look back at the final touches on Monza—project complete! (1).jpg',
     instructor: {
       name: 'Wamwena Boso',
       title: 'Co-Founder & Business Strategist',
@@ -240,6 +240,46 @@ export const INITIAL_COURSES: Course[] = [
     featured: true,
     seatsLeft: 7,
     maxSeats: 25
+  },
+  {
+    id: 'course-7',
+    slug: 'advanced-ai-daily-use-prompting',
+    title: 'Advanced AI Daily Use & Prompting',
+    tagline: 'Apply AI tools to everyday work with clearer prompts, practical workflows, and responsible verification.',
+    category: 'AI',
+    description: 'Build practical generative-AI skills for research, writing, planning, and productivity while learning to evaluate outputs and protect sensitive information.',
+    fullDescription: 'This hands-on program helps learners use AI tools effectively in daily tasks. Practice prompt design, iterative refinement, repeatable workflows, and output verification, with attention to privacy, bias, and the limits of AI-generated information.',
+    format: 'Hybrid',
+    level: 'Advanced',
+    duration: '6 Weeks',
+    image: '/assets/handlers-academy/download (4).jpg',
+    instructor: {
+      name: 'Handlers Academy Digital Skills Team',
+      title: 'AI & Productivity Trainers',
+      bio: 'Practical digital skills instructors focused on useful, responsible, and accessible AI workflows.',
+      avatar: '/assets/handlers-academy/handlers-academy-logo.jpg'
+    },
+    learningOutcomes: [
+      'Write clear prompts with context, constraints, and useful examples',
+      'Refine prompts through structured, multi-step conversations',
+      'Use AI to support research, writing, planning, and routine productivity tasks',
+      'Check generated answers for accuracy, bias, and missing context',
+      'Protect personal and confidential information when using AI tools'
+    ],
+    curriculum: [
+      { moduleNumber: 1, title: 'AI Tools & Responsible Daily Use', topics: ['How generative AI works', 'Strengths and limitations', 'Privacy and safe use'] },
+      { moduleNumber: 2, title: 'Prompting for Better Results', topics: ['Context and constraints', 'Examples and formats', 'Iterative refinement'] },
+      { moduleNumber: 3, title: 'Practical AI Workflows', topics: ['Research and summaries', 'Writing and planning', 'Everyday productivity'] },
+      { moduleNumber: 4, title: 'Verification & Personal Workflow', topics: ['Fact-checking outputs', 'Bias and reliability', 'Building repeatable workflows'] }
+    ],
+    packages: [
+      { id: 'p7-found', name: 'Foundation', priceUGX: 0, durationWeeks: 6, description: 'Core AI literacy and prompt-writing practice.', features: ['Guided workshops', 'Prompt workbook', 'Certificate'] },
+      { id: 'p7-prof', name: 'Professional', priceUGX: 0, durationWeeks: 6, description: 'Applied prompting and practical productivity workflows.', features: ['All Foundation features', 'Hands-on workflow labs', 'Project feedback'] },
+      { id: 'p7-mast', name: 'Mastery', priceUGX: 0, durationWeeks: 6, description: 'Advanced workflow design and responsible AI practice.', features: ['All Professional features', 'Personal workflow project', 'Mentorship sessions'] }
+    ],
+    featured: false,
+    seatsLeft: 12,
+    maxSeats: 30
   }
 ];
 
@@ -277,7 +317,7 @@ export const INITIAL_FACULTY: FacultyMember[] = [
     role: 'Founder & Digital Expert',
     bio: 'Leading digital media strategist and visionary founder of Handlers Academy with over 10 years experience.',
     expertise: ['Digital Strategy', 'Media Production', 'Leadership'],
-    avatar: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_1.32.20_AM_1508c9f7.jpeg'
+    avatar: '/assets/handlers-academy/faculty-2.jpeg'
   },
   {
     id: 'fac-2',
@@ -285,7 +325,7 @@ export const INITIAL_FACULTY: FacultyMember[] = [
     role: 'Co-Founder & Business Man',
     bio: 'Accomplished business leader specializing in digital monetization, brand growth, and public speaking.',
     expertise: ['Business Strategy', 'Marketing', 'Public Speaking'],
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'
+    avatar: ''
   },
   {
     id: 'fac-3',
@@ -293,6 +333,6 @@ export const INITIAL_FACULTY: FacultyMember[] = [
     role: 'Tech Expert & Software Architect',
     bio: 'Expert software engineer specializing in scalable full-stack web systems and cloud architecture.',
     expertise: ['Software Engineering', 'Cloud Computing', 'Microsoft Apps'],
-    avatar: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_1.32.18_AM_9b80d87b.jpeg'
+    avatar: '/assets/handlers-academy/faculty-1.jpeg'
   }
 ];

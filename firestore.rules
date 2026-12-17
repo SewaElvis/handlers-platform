@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function staffPath() {
+      return /databases/$(database)/documents/staff/$(request.auth.uid);
+    }
+
+    function isStaff() {
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && exists(staffPath())
+        && get(staffPath()).data.active == true;
+    }
+
+    function validNewEnrollment(enrollmentId) {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'id',
+          'referenceNo',
+          'courseId',
+          'courseTitle',
+          'packageName',
+          'priceUGX',
+          'fullName',
+          'phone',
+          'email',
+          'emailNormalized',
+          'location',
+          'educationLevel',
+          'experienceLevel',
+          'cohort',
+          'paymentOption',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'referenceNo',
+          'courseId',
+          'courseTitle',
+          'packageName',
+          'priceUGX',
+          'fullName',
+          'phone',
+          'email',
+          'emailNormalized',
+          'location',
+          'educationLevel',
+          'experienceLevel',
+          'cohort',
+          'paymentOption',
+          'status',
+          'createdAt',
+          'notes'
+        ])
+        && data.id == enrollmentId
+        && data.referenceNo is string && data.referenceNo.size() <= 32
+        && data.courseId is string && data.courseId.size() <= 128
+        && data.courseTitle is string && data.courseTitle.size() <= 200
+        && data.packageName is string && data.packageName.size() <= 80
+        && data.priceUGX is number && data.priceUGX >= 0
+        && data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 120
+        && data.phone is string && data.phone.size() <= 40
+        && data.email is string && data.email.size() <= 254
+        && data.emailNormalized == data.email.lower()
+        && data.location is string && data.location.size() <= 120
+        && data.educationLevel is string && data.educationLevel.size() <= 120
+        && data.experienceLevel is string && data.experienceLevel.size() <= 80
+        && data.cohort is string && data.cohort.size() <= 120
+        && data.paymentOption in ['Negotiated Tuition', 'Full Payment', '50% Deposit', 'Installment Plan']
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.status == 'pending';
+    }
+
+    match /staff/{staffUid} {
+      allow get: if signedIn() && request.auth.uid == staffUid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /enrollments/{enrollmentId} {
+      allow create: if validNewEnrollment(enrollmentId);
+      allow read: if isStaff()
+        || (signedIn()
+          && request.auth.token.email is string
+          && request.auth.token.email.lower() == resource.data.emailNormalized);
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['pending', 'confirmed', 'paid', 'completed'];
+      allow delete: if false;
+    }
+  }
+}

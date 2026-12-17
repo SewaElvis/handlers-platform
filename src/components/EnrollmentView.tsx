@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
-import { getStoredCourses, addEnrollment } from '../services/storage';
+import React, { useEffect, useState } from 'react';
+import { getStoredCourses } from '../services/storage';
+import { createEnrollment } from '../services/enrollments';
+import { auth } from '../services/firebase';
+import { onAuthStateChanged } from 'firebase/auth';
 import { Course, Enrollment, CourseFormat } from '../types';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -19,7 +22,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
 
   const [fullName, setFullName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
+  const [email, setEmail] = useState<string>(auth.currentUser?.email || '');
   const [courseId, setCourseId] = useState<string>(preselectedCourseId || courses[0]?.id || '');
   const [packageName, setPackageName] = useState<string>(preselectedPackageName || 'Professional');
   const [studyMode, setStudyMode] = useState<CourseFormat>('Hybrid');
@@ -33,7 +36,12 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
   const currentCourse = courses.find(c => c.id === courseId) || courses[0];
   const currentPackage = currentCourse?.packages.find(p => p.name === packageName) || currentCourse?.packages[1] || currentCourse?.packages[0];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => onAuthStateChanged(auth, (user) => {
+    if (user?.email) setEmail((currentEmail) => currentEmail || user.email || '');
+    if (user?.displayName) setFullName((currentName) => currentName || user.displayName || '');
+  }), []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) {
       setErrorMsg('Please agree to be contacted regarding your registration.');
@@ -43,7 +51,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
     setErrorMsg('');
 
     try {
-      const newEnrollment = addEnrollment({
+      const newEnrollment = await createEnrollment({
         courseId: currentCourse.id,
         courseTitle: currentCourse.title,
         packageName: currentPackage.name,
@@ -59,30 +67,20 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
         notes: experienceNotes
       });
 
-      const formData = new FormData();
-      formData.append('access_key', 'aec7ef37-e6b3-47dd-a701-7d798d727686');
-      formData.append('subject', `Handlers Academy January 2027 Registration: ${currentCourse.title}`);
-      formData.append('name', fullName);
-      formData.append('email', email);
-      formData.append('phone', phone);
-      formData.append('message', `Course: ${currentCourse.title}\nPackage: ${packageName}\nStudy Mode: ${studyMode}\nNotes: ${experienceNotes}\nRef: ${newEnrollment.referenceNo}`);
-
-      fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData }).catch(() => {});
-
       setLoading(false);
       setSuccessEnrollment(newEnrollment);
 
       confetti({ particleCount: 60, spread: 50, origin: { y: 0.6 } });
     } catch (err) {
       setLoading(false);
-      setErrorMsg('Failed to submit registration. Please try again.');
+      setErrorMsg(err instanceof Error ? `Failed to submit registration: ${err.message}` : 'Failed to submit registration. Please try again.');
     }
   };
 
   if (successEnrollment) {
     return (
-      <div className="min-h-[85vh] flex items-center justify-center py-16 px-4 bg-[#F0F6FC] text-slate-900">
-        <div className="max-w-md w-full bg-white border border-blue-100 rounded-3xl p-8 sm:p-10 shadow-xl text-center space-y-6">
+      <div className="flex min-h-[85vh] items-center justify-center px-4 py-8 text-slate-900 sm:py-16">
+        <div className="w-full max-w-md space-y-6 rounded-2xl border border-blue-100 bg-white p-5 text-center shadow-xl sm:rounded-3xl sm:p-10">
           <div className="w-16 h-16 bg-blue-100 text-blue-900 rounded-full flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8 stroke-[2]" />
           </div>
@@ -90,7 +88,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-slate-900">Registration Received</h2>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Thank you, <span className="font-semibold text-slate-900">{successEnrollment.fullName}</span>. Your registration for <span className="font-semibold text-slate-900">{successEnrollment.courseTitle}</span> has been securely recorded.
+              Thank you, <span className="font-semibold text-slate-900">{successEnrollment.fullName}</span>. Your registration for <span className="font-semibold text-slate-900">{successEnrollment.courseTitle}</span> has been submitted for staff review.
             </p>
           </div>
 
@@ -115,13 +113,13 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 setCurrentView('dashboard');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-3 rounded-xl text-xs transition-colors"
+              className="min-h-12 w-full rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
             >
               Go to Student Portal
             </button>
             <button
               onClick={() => setSuccessEnrollment(null)}
-              className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-xs transition-colors"
+              className="min-h-12 w-full rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200"
             >
               Submit Another Registration
             </button>
@@ -132,15 +130,15 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
   }
 
   return (
-    <div className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 bg-[#F0F6FC] text-slate-900">
-      <div className="max-w-xl mx-auto space-y-10">
+    <div className="min-h-screen px-3 py-8 text-slate-900 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-xl space-y-6 sm:space-y-10">
         
         {/* Header */}
         <div className="text-center space-y-3">
           <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-800 bg-blue-100 px-4 py-1 rounded-full border border-blue-200">
             create · practice · grow
           </span>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Enroll at Handlers Academy
           </h1>
           <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
@@ -149,7 +147,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
         </div>
 
         {/* Glass Form Card */}
-        <div className="bg-white border border-blue-100 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6">
+        <div className="space-y-5 rounded-2xl border border-blue-100 bg-white p-4 shadow-xl sm:space-y-6 sm:rounded-3xl sm:p-8 lg:p-10">
           
           {errorMsg && (
             <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-xl text-xs font-medium">
@@ -170,7 +168,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="e.g. David Mukasa"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 sm:text-sm"
               />
             </div>
 
@@ -185,7 +183,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="e.g. +256 743 160506"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 sm:text-sm"
               />
             </div>
 
@@ -200,7 +198,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="e.g. david.m@gmail.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 sm:text-sm"
               />
             </div>
 
@@ -212,7 +210,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
               <select
                 value={courseId}
                 onChange={(e) => setCourseId(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all font-semibold"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-semibold text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 sm:text-sm"
               >
                 {courses.map((c: Course) => (
                   <option key={c.id} value={c.id} className="bg-white text-slate-900">
@@ -227,15 +225,15 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Preferred Package Tier *
               </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-3 sm:gap-3">
                 {['Foundation', 'Professional', 'Mastery'].map((pkg) => (
                   <button
                     key={pkg}
                     type="button"
                     onClick={() => setPackageName(pkg)}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-semibold transition-all border ${
+                    className={`min-h-12 rounded-xl border px-3 py-2 text-xs font-semibold leading-tight transition-all ${
                       packageName === pkg
-                        ? 'bg-[#0A1F44] text-white border-[#0A1F44] shadow-sm'
+                        ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -250,15 +248,15 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Preferred Study Mode *
               </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-3 sm:gap-3">
                 {(['Online', 'In-person (Kazo, Wakiso)', 'Hybrid'] as CourseFormat[]).map((mode) => (
                   <button
                     key={mode}
                     type="button"
                     onClick={() => setStudyMode(mode)}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-semibold transition-all border ${
+                    className={`min-h-12 rounded-xl border px-3 py-2 text-xs font-semibold leading-tight transition-all ${
                       studyMode === mode
-                        ? 'bg-[#0A1F44] text-white border-[#0A1F44] shadow-sm'
+                        ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -278,7 +276,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
                 placeholder="Mention your background or any questions about tuition negotiation..."
                 value={experienceNotes}
                 onChange={(e) => setExperienceNotes(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all resize-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 sm:text-sm"
               ></textarea>
             </div>
 
@@ -302,7 +300,7 @@ export const EnrollmentView: React.FC<EnrollmentViewProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#1D4ED8]"
               >
                 {loading ? 'Submitting Registration...' : 'Submit Registration'}
                 <ArrowRight className="w-4 h-4" />

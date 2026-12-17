@@ -32,7 +32,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
   if (selectedCourse) {
     return (
-      <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-16">
+      <div className="min-h-screen text-slate-900 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <button
@@ -44,8 +44,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           </button>
 
           {/* Hero Banner */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-white border border-blue-100 rounded-3xl p-8 lg:p-12 shadow-sm">
-            <div className="lg:col-span-7 space-y-6">
+          <div
+            className="grid grid-cols-1 gap-12 border border-blue-100 rounded-3xl bg-white p-8 lg:p-12 shadow-sm"
+          >
+            <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="bg-blue-100 text-blue-900 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
                   {selectedCourse.category}
@@ -79,11 +81,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative">
-              <div className="w-full h-64 lg:h-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-                <img src={selectedCourse.image} alt={selectedCourse.title} className="w-full h-full object-cover" />
-              </div>
-            </div>
           </div>
 
           {/* Details & Packages Grid */}
@@ -138,7 +135,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           setCurrentView('enroll');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-3 rounded-xl text-xs transition-all shadow-sm"
+                        className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3 rounded-xl text-xs transition-all shadow-sm"
                       >
                         Enroll in {pkg.name}
                       </button>
@@ -156,31 +153,19 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-20">
+    <div className="min-h-screen text-slate-900 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        {/* Camera & Videography Equipment Header Banner */}
-        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-blue-100 p-8 sm:p-12 bg-neutral-900 text-white">
-          <div className="absolute inset-0 z-0">
-            <img
-              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=80"
-              alt="Professional camera equipment"
-              className="w-full h-full object-cover opacity-40"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
-          </div>
-
-          <div className="relative z-10 max-w-xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#F5C518] bg-black/40 px-3.5 py-1 rounded-full border border-white/20">
+        <div className="max-w-xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-blue-800">
               Programs & Equipment
             </span>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
               Practical Training for January 2027
             </h1>
-            <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
               Equipping you with professional cameras, studio lighting, coding tools, and media workflows. Tuition fees are negotiated during registration.
             </p>
-          </div>
         </div>
 
         {/* Filters */}
@@ -192,7 +177,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#0A1F44] text-white'
+                    ? 'bg-[#2563EB] text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -221,9 +206,22 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               onClick={() => setSelectedCourseSlug(course.slug)}
               className="bg-white rounded-3xl overflow-hidden border border-blue-100 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group shadow-sm"
             >
-              <div className="h-52 overflow-hidden bg-slate-100">
-                <img src={course.image} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedCourseSlug(course.slug);
+                }}
+                aria-label={`View ${course.title} program`}
+                className="block w-full overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-500"
+              >
+                <img
+                  src={course.image}
+                  alt={`${course.title} course`}
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
+              </button>
               <div className="p-8 space-y-4 flex-1 flex flex-col justify-between">
                 <div className="space-y-2">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">
@@ -246,7 +244,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       setCurrentView('enroll');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm"
+                    className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm"
                   >
                     Enroll
                   </button>

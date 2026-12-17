@@ -34,7 +34,9 @@ export const SuccessStoriesView: React.FC<SuccessStoriesProps> = ({ setCurrentVi
               </div>
 
               <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                <img src={t.avatar} alt={t.name} className="w-10 h-10 rounded-full object-cover filter grayscale" />
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-semibold text-white">
+                  {t.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+                </div>
                 <div>
                   <h4 className="font-semibold text-xs text-white">{t.name}</h4>
                   <span className="text-[10px] text-neutral-400 block">{t.role}</span>

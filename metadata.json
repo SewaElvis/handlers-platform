@@ -1,6 +1,5 @@
 {
   "name": "Handlers Academy",
-  "description": "Practical digital skills training in Kampala, Uganda. Photography, Videography, Content Creation, AI Prompting, Web Development, and Elderly Home Training. Admissions open for 2027.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "description": "Practical digital skills training in Kazo, Wakiso, Uganda. Photography, videography, content creation, AI, web development, and home digital training. Admissions open for 2027.",
+  "requestFramePermissions": []
 }

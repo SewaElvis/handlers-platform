@@ -1,6 +1,22 @@
 import { initializeApp, getApps } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { getAuth, type User } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+
+export type AccountRole = 'staff' | 'student';
+
+export const getAccountRole = async (user: User): Promise<AccountRole | null> => {
+  const { claims } = await user.getIdTokenResult(true);
+
+  if (claims.role === 'staff' || claims.role === 'admin' || claims.admin === true) {
+    return 'staff';
+  }
+
+  if (claims.role === undefined || claims.role === 'student') {
+    return 'student';
+  }
+
+  return null;
+};
 
 const firebaseConfig = {
   apiKey: "AIzaSyABtl4f26kOTebLmv3jRgekT_7WzvmkjwE",
@@ -12,6 +28,11 @@ const firebaseConfig = {
   measurementId: "G-ZZ97DD49HZ"
 };
 
-export const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];
+export const app = getApps().find((firebaseApp) => firebaseApp.name === '[DEFAULT]')
+  || initializeApp(firebaseConfig);
+const staffApp = getApps().find((firebaseApp) => firebaseApp.name === 'handlers-academy-staff')
+  || initializeApp(firebaseConfig, 'handlers-academy-staff');
 export const auth = getAuth(app);
+export const staffAuth = getAuth(staffApp);
 export const db = getFirestore(app);
+export const staffDb = getFirestore(staffApp);

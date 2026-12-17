@@ -1,28 +1,27 @@
 import React from 'react';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, Download } from 'lucide-react';
 
 interface FooterProps {
   setCurrentView: (view: string) => void;
-  setSelectedCourseSlug: (slug: string | null) => void;
+  onInstallApp: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ setCurrentView, setSelectedCourseSlug }) => {
+export const Footer: React.FC<FooterProps> = ({ setCurrentView, onInstallApp }) => {
   const navigateTo = (view: string) => {
-    setSelectedCourseSlug(null);
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-neutral-950 text-neutral-400 border-t border-neutral-800 pt-20 pb-16">
+    <footer className="bg-[#102743] text-neutral-300 border-t border-blue-950 pt-20 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white/10 p-1 flex items-center justify-center overflow-hidden border border-white/20">
-                <img src="/assets/aistudio/image_eafeb92b.png" alt="Handlers Academy Logo" className="w-full h-full object-contain" />
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/40 bg-white p-0.5">
+                <img src="/assets/handlers-academy/handlers-academy-logo.jpg" alt="Handlers Academy Logo" className="h-full w-full object-contain" />
               </div>
               <div>
                 <span className="font-semibold text-base text-white block">
@@ -77,6 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, setSelectedCours
               <li><button onClick={() => navigateTo('courses')} className="hover:text-white transition-colors text-left">Web & App Development</button></li>
               <li><button onClick={() => navigateTo('courses')} className="hover:text-white transition-colors text-left">Home Adulthood Digital Training</button></li>
               <li><button onClick={() => navigateTo('courses')} className="hover:text-white transition-colors text-left">Microsoft Apps & Public Speaking</button></li>
+              <li><button onClick={() => navigateTo('courses')} className="hover:text-white transition-colors text-left">Advanced AI Daily Use & Prompting</button></li>
             </ul>
           </div>
 
@@ -91,9 +91,17 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, setSelectedCours
             <div className="space-y-2">
               <button
                 onClick={() => navigateTo('enroll')}
-                className="w-full bg-white hover:bg-neutral-200 text-black font-semibold py-2.5 px-4 rounded-xl text-xs transition-all text-center block"
+                className="min-h-11 w-full rounded-xl bg-yellow-400 px-4 text-center text-xs font-semibold text-[#102743] transition-all hover:bg-yellow-300"
               >
                 Apply for 2027
+              </button>
+              <button
+                type="button"
+                onClick={onInstallApp}
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-neutral-700 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/10 md:hidden"
+              >
+                <Download className="h-4 w-4" />
+                Download App
               </button>
             </div>
           </div>

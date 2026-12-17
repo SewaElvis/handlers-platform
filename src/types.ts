@@ -52,6 +52,7 @@ export interface Enrollment {
   fullName: string;
   phone: string;
   email: string;
+  emailNormalized?: string;
   location: string;
   educationLevel: string;
   experienceLevel: ExperienceLevel;

@@ -45,31 +45,19 @@ export const ContactView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F6FC] text-slate-900 py-20">
+    <div className="min-h-screen px-3 py-10 text-slate-900 sm:px-6 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         
-        {/* Social Media & Digital Marketing Background Banner */}
-        <div className="relative rounded-3xl overflow-hidden shadow-sm border border-blue-100 p-8 sm:p-14 bg-neutral-900 text-white">
-          <div className="absolute inset-0 z-0">
-            <img
-              src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1600&q=80"
-              alt="Social media and digital marketing concepts"
-              className="w-full h-full object-cover opacity-35"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
-          </div>
-
-          <div className="relative z-10 max-w-2xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#F5C518] bg-black/40 px-3.5 py-1 rounded-full border border-white/20">
+        <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-blue-800">
               Contact & Location
             </span>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
               Visit Our Kazo, Wakiso Campus
             </h1>
-            <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
               Get in touch with our admissions team, visit our campus in Kazo, or check our FAQs below.
             </p>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -97,7 +85,7 @@ export const ContactView: React.FC = () => {
                 href="https://wa.me/256743160506?text=Hello%20Handlers%20Academy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-3 px-4 rounded-xl text-xs transition-all text-center block shadow-sm"
+                className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3 px-4 rounded-xl text-xs transition-all text-center block shadow-sm"
               >
                 Chat on WhatsApp
               </a>
@@ -164,7 +152,7 @@ export const ContactView: React.FC = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-[#0A1F44] hover:bg-[#0D2A5C] text-white font-semibold py-3.5 rounded-xl text-xs transition-all shadow-sm"
+                    className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3.5 rounded-xl text-xs transition-all shadow-sm"
                   >
                     {loading ? 'Sending...' : 'Send Message'}
                   </button>
@@ -174,6 +162,30 @@ export const ContactView: React.FC = () => {
           </div>
 
         </div>
+
+        <section className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm">
+          <div className="flex flex-col gap-3 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Find us in Kazo, Wakiso</h2>
+              <p className="mt-1 text-sm text-slate-600">View the campus area on the map.</p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Kazo%2C%20Wakiso%2C%20Uganda"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 hover:text-blue-950"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+          <iframe
+            title="Map of Kazo, Wakiso, Uganda"
+            src="https://maps.google.com/maps?q=Kazo%2C%20Wakiso%2C%20Uganda&output=embed"
+            className="h-72 w-full border-0 sm:h-96"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </section>
 
         {/* FAQs */}
         <div className="space-y-8 pt-10 border-t border-slate-200">
